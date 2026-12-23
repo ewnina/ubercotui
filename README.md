@@ -5,7 +5,7 @@ Demo para pedir un motor (motoconcho) por WhatsApp. El pasajero usa WhatsApp, el
 | Carpeta | Contenido | Estado |
 | --- | --- | --- |
 | `backend/` | Rust (Axum) con PostgreSQL y PostGIS: bot, reglas del viaje y API | Listo para probar |
-| `app/` | App del motorista en React Native | Pendiente |
+| `app/` | App del motorista en React Native (Expo) | Lista para probar en el teléfono |
 | `web/` | Panel y mapa del pasajero en React | Pendiente |
 
 ## Probar en tu computadora
@@ -21,6 +21,27 @@ cargo run
 ```
 
 Las tablas se crean solas al arrancar. Sin claves de WhatsApp, los mensajes salen en el registro.
+
+## App del motorista
+
+Necesitas Node 22 y [Expo Go](https://expo.dev/go) para el SDK 58 en el teléfono.
+
+```bash
+cd app
+npm install
+cp .env.example .env      # pon la dirección del backend
+npx expo start
+```
+
+Escanea el código QR con el teléfono. Primero crea el motorista:
+
+```bash
+curl -X POST "$URL_PUBLICA/admin/motoristas" -H "Authorization: Bearer $ADMIN_CLAVE" \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Juan","telefono":"8095550000","placa":"K123456","pin":"1234"}'
+```
+
+El teléfono se guarda solo con números. La app envía la ubicación mientras está abierta.
 
 ## Pruebas
 
