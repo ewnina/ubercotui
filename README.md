@@ -34,8 +34,8 @@ PRUEBAS_URL=postgres://usuario:clave@localhost cargo test
 ## Publicar
 
 1. Supabase: crea un proyecto y copia la conexión del **Session pooler** (puerto 5432). El *Transaction pooler* no sirve con este backend.
-2. Render: crea un *Blueprint* con este repositorio. Lee `render.yaml` y pide los valores que faltan.
-3. Meta: en la configuración de WhatsApp, usa `https://TU-SERVICIO.onrender.com/whatsapp/webhook` y suscribe el campo `messages`.
+2. Railway: crea un servicio con este repositorio. Usa el `Dockerfile` de la raíz, así que deja vacíos *Root Directory* y los comandos. Agrega las variables de `backend/.env.example` y genera un dominio público. En Render también funciona, con `render.yaml`.
+3. Meta: en la configuración de WhatsApp, usa `https://TU-DOMINIO/whatsapp/webhook` y suscribe el campo `messages`.
 
 ## API
 
