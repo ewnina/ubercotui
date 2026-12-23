@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: motores-backend
+    runtime: rust
+    plan: free
+    region: virginia
+    rootDir: backend
+    buildCommand: cargo build --release --locked
+    startCommand: ./target/release/backend
+    healthCheckPath: /salud
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: URL_PUBLICA
+        sync: false
+      - key: ADMIN_CLAVE
+        generateValue: true
+      - key: WHATSAPP_VERIFICACION
+        generateValue: true
+      - key: WHATSAPP_SECRETO
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_NUMERO_ID
+        sync: false
+      - key: SIMULADOS
+        value: "6"
